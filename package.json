@@ -1,0 +1,21 @@
+{
+  "name": "gpg-fingerprint-web",
+  "private": true,
+  "packageManager": "pnpm@12.3.4",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js && tailwindcss -i ./tailwind.css -o ./dist/style.css --minify",
+    "start": "pnpm build && python3 -m http.server 8080 -b 127.0.0.1 -d dist",
+    "dev": "pnpm start",
+    "test": "pnpm build && node --test test/*.test.js",
+    "test:gpu": "pnpm build && node test/gpu.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "webgpu": "0.6.2"
+  },
+  "dependencies": {
+    "openpgp": "6.3.3"
+  }
+}

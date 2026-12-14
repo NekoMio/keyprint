@@ -1,0 +1,41 @@
+@import "tailwindcss" source("./src");
+
+@theme {
+  --color-ink: #192322;
+  --color-muted: #667472;
+  --color-line: #dbe3e1;
+  --color-accent: #00765c;
+  --color-mint: #e3f6ef;
+  --color-highlight: #75f7c1;
+  --breakpoint-sm: 38rem;
+}
+
+@custom-variant compact (@media (min-width: 38rem) and (max-height: 800px));
+
+@layer base {
+  svg { @apply size-4.5 fill-none stroke-current stroke-[1.75] [stroke-linecap:round] [stroke-linejoin:round]; }
+  button, a { @apply inline-flex cursor-pointer items-center justify-center gap-2 disabled:cursor-default; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-accent/30; }
+  label { @apply block min-w-0 font-medium; }
+  input, select {
+    @apply mt-2 block h-11.5 w-full min-w-0 rounded-[10px] border border-line bg-white px-3.5 font-normal
+      focus:border-accent focus:outline-3 focus:outline-offset-0 focus:outline-accent/10
+      disabled:bg-slate-50 disabled:text-muted;
+  }
+  input { @apply text-base sm:text-sm; }
+  select { @apply max-sm:px-1.5 max-sm:text-[13px]; }
+  small { @apply text-[13px] text-muted; }
+  mark { @apply bg-transparent font-bold text-highlight; }
+  h2 { @apply flex items-center gap-2 text-lg font-semibold; }
+  h3 { @apply mt-6 mb-2 text-base font-semibold; }
+  dialog p { @apply my-2 text-[#49615b]; }
+}
+
+@layer components {
+  .chip {
+    @apply rounded-lg bg-[#eef2f1] px-2 font-mono text-xs/8 text-[#435451] sm:px-2.5 sm:text-[13px]/7
+      enabled:hover:bg-mint enabled:hover:text-accent aria-pressed:bg-mint aria-pressed:text-accent;
+  }
+  .action { @apply h-12 w-full rounded-xl text-base font-semibold text-white disabled:opacity-50; }
+  .download { @apply flex-auto rounded-[10px] bg-mint p-3 font-medium text-accent hover:bg-[#005e4a] hover:text-white; }
+}

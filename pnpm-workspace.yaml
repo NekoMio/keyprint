@@ -1,0 +1,4 @@
+# The GPU test uses the prebuilt Dawn binary, no install hook required.
+allowBuilds:
+  webgpu: false
+  '@parcel/watcher': false

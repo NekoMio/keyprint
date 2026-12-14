@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+*.asc
+*.gpg
+*.pgp
+*.pem
+*.key
+.DS_Store
